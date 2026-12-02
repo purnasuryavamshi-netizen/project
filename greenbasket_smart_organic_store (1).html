@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenBasket | Organic Store</title>
+<style>
+:root{--green:#236b43;--deep:#174a30;--mint:#eaf5ed;--cream:#fbfaf4;--ink:#20352a;--muted:#68776d;--orange:#f2a94a;--line:#e1e9e1;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}
+.topbar{background:var(--deep);color:#fff;padding:9px 5%;font-size:.86rem;text-align:center}
+header{background:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}
+.head{max-width:1200px;margin:auto;padding:15px 22px;display:flex;align-items:center;gap:20px}
+.logo{font-weight:900;color:var(--green);font-size:1.45rem;white-space:nowrap}.logo span{color:#d18a2f}
+.search{flex:1;display:flex;max-width:560px;background:#f4f7f3;border:1px solid var(--line);border-radius:30px;padding:5px 14px;gap:8px}
+.search input{border:0;outline:0;background:transparent;width:100%;padding:7px}
+.cartlink{margin-left:auto;border:0;background:var(--green);color:#fff;border-radius:24px;padding:11px 17px;font-weight:800}
+nav{max-width:1200px;margin:auto;padding:0 22px 13px;display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:.92rem}nav a:hover{color:var(--green)}
+main{max-width:1200px;margin:auto;padding:0 22px}
+.hero{margin:24px 0 30px;border-radius:22px;overflow:hidden;background:linear-gradient(90deg,rgba(15,59,37,.93),rgba(15,59,37,.55)),url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1600&q=85') center/cover;color:#fff;padding:58px 6%;min-height:300px;display:flex;align-items:center}
+.hero-content{max-width:570px}.eyebrow{color:#d6efb8;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
+.hero h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.05;margin:12px 0}.hero p{font-size:1.05rem;line-height:1.6;max-width:510px;color:#f0f6ee}
+.primary{background:var(--orange);color:#2b321f;border:0;border-radius:9px;padding:12px 18px;font-weight:900;text-decoration:none;display:inline-block}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:34px}
+.trust div{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px;text-align:center;font-weight:750}.trust span{display:block;color:var(--muted);font-weight:400;font-size:.86rem;margin-top:3px}
+.section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 17px}.section-title h2{margin:0;color:var(--deep);font-size:1.65rem}.section-title p{margin:4px 0 0;color:var(--muted)}
+.chips{display:flex;gap:9px;overflow:auto;padding:2px 0 12px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:30px;padding:9px 15px;white-space:nowrap;font-weight:700}
+.chip.active,.chip:hover{background:var(--green);color:#fff;border-color:var(--green)}
+.filters{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0 17px}
+.filters select{border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px;color:var(--ink)}
+.results{font-size:.9rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;position:relative;transition:.18s}
+.card:hover{transform:translateY(-3px);box-shadow:0 9px 25px #173c2012}
+
+.category-tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;margin:18px 0 20px}
+.category-tile{position:relative;border:0;border-radius:14px;overflow:hidden;height:142px;padding:0;background:#dce9dc;text-align:left;box-shadow:0 4px 15px #173c2010}
+.category-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.category-tile:hover img{transform:scale(1.06)}
+.category-tile:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,35,18,.78),transparent 70%)}
+.category-tile span{position:absolute;z-index:1;bottom:12px;left:12px;color:#fff;font-weight:900;font-size:.95rem;text-shadow:0 1px 3px #0006}
+.product-photo{width:100%;height:150px;object-fit:cover;border-radius:11px;background:var(--mint);display:block}
+@media(max-width:900px){.category-tiles{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:650px){.category-tiles{grid-template-columns:repeat(2,1fr)}.category-tile{height:125px}.product-photo{height:115px}}
+
+.veg-emoji{height:105px;display:grid;place-items:center;font-size:4.1rem;background:var(--mint);border-radius:11px}
+.tag{position:absolute;top:24px;left:24px;background:#fff;color:var(--green);border-radius:20px;padding:4px 8px;font-size:.68rem;font-weight:900}
+.card h3{margin:12px 0 3px;font-size:1.02rem}.sub{color:var(--muted);font-size:.82rem}
+.price-row{display:flex;align-items:center;justify-content:space-between;margin:12px 0}
+.price{font-weight:900;color:var(--deep);font-size:1.05rem}.unit{font-size:.78rem;color:var(--muted)}
+.add{width:100%;border:1px solid var(--green);background:#fff;color:var(--green);padding:9px;border-radius:8px;font-weight:850}
+.add:hover{background:var(--green);color:#fff}
+.qty{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:8px;padding:5px}
+.qty button{border:0;background:var(--mint);color:var(--green);width:30px;height:29px;border-radius:6px;font-size:1.1rem;font-weight:900}
+.qty strong{font-size:.9rem}
+.empty{grid-column:1/-1;background:#fff;border:1px dashed var(--line);padding:35px;text-align:center;border-radius:12px;color:var(--muted)}
+.cart-section{margin:44px 0;background:var(--mint);border-radius:18px;padding:24px}
+.cart-layout{display:grid;grid-template-columns:1.3fr .7fr;gap:20px}
+.cart-panel,.summary{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px}
+.cart-item{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.cart-item small{display:block;color:var(--muted)}
+.cart-item .qty{gap:8px}
+.remove{border:0;background:none;color:#b34b3e;font-size:.83rem}
+.summary h3{margin-top:0}.sumline{display:flex;justify-content:space-between;margin:12px 0;color:var(--muted)}.grand{border-top:1px solid var(--line);padding-top:13px;color:var(--deep);font-size:1.2rem;font-weight:900}
+.checkout{width:100%;background:var(--green);color:#fff;border:0;border-radius:9px;padding:13px;font-weight:900;margin-top:10px}
+.note{font-size:.78rem;color:var(--muted);line-height:1.5}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 45px}
+.step{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px}.step b{color:var(--green);font-size:1.1rem}.step p{color:var(--muted);font-size:.9rem;margin-bottom:0}
+footer{background:var(--deep);color:#fff;padding:30px 22px;text-align:center}footer p{color:#d6e5d9;font-size:.9rem}
+dialog{border:0;border-radius:16px;padding:0;width:min(520px,calc(100% - 28px));box-shadow:0 20px 70px #0005}
+dialog::backdrop{background:#10271999}.modal{padding:24px}.modal h2{margin-top:0;color:var(--deep)}
+.formgrid{display:grid;gap:11px}.formgrid input,.formgrid textarea,.formgrid select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px}
+.modal-actions{display:flex;gap:10px;margin-top:15px}.modal-actions button{flex:1;padding:11px;border-radius:8px;border:0;font-weight:800}.cancel{background:#eef2ed;color:var(--ink)}.confirm{background:var(--green);color:#fff}
+
+.payment-options{display:grid;gap:9px}
+.payment-option{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:9px;padding:11px;cursor:pointer;background:#fff}
+.payment-option:has(input:checked){border-color:var(--green);background:var(--mint)}
+.payment-option input{accent-color:var(--green);width:17px;height:17px}
+.payment-option span{display:grid;gap:2px}
+.payment-option small{color:var(--muted);font-size:.78rem}
+.payment-total{display:flex;justify-content:space-between;align-items:center;background:var(--mint);padding:13px;border-radius:9px;margin-top:14px;color:var(--deep)}
+.payment-total strong{font-size:1.25rem}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:650px){.head{flex-wrap:wrap}.search{order:3;flex-basis:100%;max-width:none}.cartlink{margin-left:auto}.hero{padding:40px 7%;min-height:270px}.grid{grid-template-columns:repeat(2,1fr)}.cart-layout{grid-template-columns:1fr}.trust{grid-template-columns:1fr}.how{grid-template-columns:1fr}}
+@media(max-width:390px){main{padding:0 13px}.grid{gap:10px}.card{padding:10px}.veg-emoji{height:85px}.cart-item{grid-template-columns:1fr auto}.cart-item .remove{grid-column:1/-1;text-align:right}}
+</style>
+</head>
+<body>
+<div class="topbar">Fresh vegetables • Seasonal fruits • Homemade pickles • Kitchen essentials</div>
+<header>
+ <div class="head">
+  <div class="logo">🥬 Green<span>Basket</span></div>
+  <label class="search">🔎 <input id="search" type="search" placeholder="Search vegetables, fruits, pickles, spices..." aria-label="Search all products"></label>
+  <button class="cartlink" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">🛒 My Basket (<span id="count">0</span>)</button>
+ </div>
+ <nav><a href="#home">Home</a><a href="#vegetables">Shop all products</a><a href="#cart">My basket</a><a href="#how">How it works</a></nav>
+</header>
+<main>
+ <section class="hero" id="home"><div class="hero-content">
+  <div class="eyebrow">Goodness picked fresh</div>
+  <h1>Your fresh, homemade favourites in one basket.</h1>
+  <p>Shop vegetables, fruits, homemade pickles, traditional spices and homemade foods. Search, choose quantities, add to your basket and review your order.</p>
+  <a class="primary" href="#vegetables">Start shopping →</a>
+ </div></section>
+ <div class="trust"><div>🌱 Carefully selected<span>Freshness-first choices</span></div><div>🛍️ Easy basket<span>Change quantity anytime</span></div><div>📱 Simple to use<span>Works on phone and computer</span></div></div>
+ <section id="vegetables">
+  <div class="section-title"><div><h2>Shop all products</h2><p>Choose one of our five departments or search for your favourite.</p></div></div>
+  <div class="category-tiles" aria-label="Shop by department">
+   <button class="category-tile" data-cat="Vegetables"><img src="https://images.unsplash.com/photo-1768729341107-4ec2a7807a70?auto=format&fit=crop&w=700&q=80" alt="Fresh vegetables"><span>🥬 Vegetables</span></button>
+   <button class="category-tile" data-cat="Fruits"><img src="https://images.unsplash.com/photo-1477358969844-4cd7baf5ab2f?auto=format&fit=crop&w=700&q=80" alt="Fresh fruit bowl"><span>🍎 Fruits</span></button>
+   <button class="category-tile" data-cat="Pickles"><img src="https://images.unsplash.com/photo-1525027684690-6de2d445842b?auto=format&fit=crop&w=700&q=80" alt="Pickled vegetables in jars"><span>🥒 Pickles</span></button>
+   <button class="category-tile" data-cat="Homemade Items"><img src="https://images.unsplash.com/photo-1768158988683-3bd0b13a9c7f?auto=format&fit=crop&w=700&q=80" alt="Homemade preserves"><span>🏡 Homemade Items</span></button>
+   <button class="category-tile" data-cat="Spices"><img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=700&q=80" alt="Indian spices"><span>🌶️ Spices</span></button>
+  </div>
+  <div class="chips" id="categories">
+   <button class="chip active" data-cat="All">All products</button>
+   <button class="chip" data-cat="Vegetables">🥬 Vegetables</button>
+   <button class="chip" data-cat="Fruits">🍎 Fruits</button>
+   <button class="chip" data-cat="Pickles">🥒 Pickles</button>
+   <button class="chip" data-cat="Homemade Items">🏡 Homemade Items</button>
+   <button class="chip" data-cat="Spices">🌶️ Spices</button>
+  </div>
+  <div class="filters"><span class="results" id="resultCount"></span><select id="sort" aria-label="Sort products"><option value="default">Sort: Recommended</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option><option value="az">Name: A to Z</option></select></div>
+  <div class="grid" id="productGrid"></div>
+ </section>
+ <section class="cart-section" id="cart">
+  <div class="section-title"><div><h2>🛒 Your shopping basket</h2><p>Check your items and total before placing an order.</p></div></div>
+  <div class="cart-layout">
+   <div class="cart-panel" id="cartItems"><p class="note">Your basket is empty. Add products to get started.</p></div>
+   <aside class="summary"><h3>Order summary</h3><div class="sumline"><span>Items</span><b id="itemsTotal">0</b></div><div class="sumline"><span>Delivery</span><span>To be confirmed</span></div><div class="sumline grand"><span>Subtotal</span><span id="subtotal">₹0</span></div><button class="checkout" id="checkout">Continue to order</button><p class="note">Prices shown are sample project prices and should be updated by the store owner. This demo does not process payments.</p></aside>
+  </div>
+ </section>
+ <section id="how"><div class="section-title"><div><h2>How easy is it?</h2><p>Three simple steps for customers.</p></div></div>
+  <div class="how"><div class="step"><b>1. Find products</b><p>Browse vegetables, fruits, pickles, homemade items and spices, or search by name.</p></div><div class="step"><b>2. Add to basket</b><p>Tap Add, then use + and − to select the quantity you need.</p></div><div class="step"><b>3. Place your order</b><p>Review the subtotal and enter your contact and delivery details.</p></div></div>
+ </section>
+</main>
+<footer><h3>🥬 GreenBasket Organic Store</h3><p>Fresh choices for everyday cooking.</p><p>Store owner: update this section with your real phone number, address and delivery policy.</p><p>© 2026 GreenBasket</p></footer>
+
+<dialog id="orderDialog">
+ <form method="dialog" class="modal" id="orderForm">
+  <h2>Checkout & Payment</h2>
+  <p class="note" style="margin-bottom:15px">Enter delivery details, then choose how you would like to pay.</p>
+  <div class="formgrid">
+   <input name="customer" placeholder="Your full name" required>
+   <input name="phone" type="tel" placeholder="Phone number" pattern="[0-9+\-\s]{10,15}" required>
+   <textarea name="address" placeholder="Full delivery address" rows="3" required></textarea>
+   <select name="delivery" required>
+    <option value="">Preferred delivery time</option>
+    <option>Morning</option><option>Afternoon</option><option>Evening</option>
+   </select>
+  </div>
+  <h3 style="margin:18px 0 9px;color:var(--deep)">Choose payment method</h3>
+  <div class="payment-options">
+   <label class="payment-option"><input type="radio" name="payment" value="Cash on Delivery" checked> <span>💵 <b>Cash on Delivery</b><small>Pay when your order arrives</small></span></label>
+   <label class="payment-option"><input type="radio" name="payment" value="UPI"> <span>📱 <b>UPI</b><small>Google Pay, PhonePe, Paytm (demo selection)</small></span></label>
+   <label class="payment-option"><input type="radio" name="payment" value="Card"> <span>💳 <b>Debit / Credit Card</b><small>Card payment (demo selection)</small></span></label>
+  </div>
+  <div class="payment-total"><span>Amount to pay</span><strong id="checkoutAmount">₹0</strong></div>
+  <div class="modal-actions"><button type="button" class="cancel" id="closeDialog">Go back</button><button type="submit" class="confirm">Confirm order</button></div>
+  <p class="note" id="orderFeedback" role="status" style="margin-top:12px"></p>
+ </form>
+</dialog>
+<script>
+const products=[
+// Vegetables
+{name:"Tomato",price:30,unit:"kg",emoji:"🍅",cat:"Vegetables",tag:"Everyday"},
+{name:"Potato",price:28,unit:"kg",emoji:"🥔",cat:"Vegetables",tag:"Everyday"},
+{name:"Onion",price:35,unit:"kg",emoji:"🧅",cat:"Vegetables",tag:"Everyday"},
+{name:"Carrot",price:45,unit:"kg",emoji:"🥕",cat:"Vegetables",tag:"Fresh pick"},
+{name:"Spinach",price:25,unit:"bunch",emoji:"🥬",cat:"Vegetables",tag:"Leafy"},
+{name:"Coriander leaves",price:15,unit:"bunch",emoji:"🌿",cat:"Vegetables",tag:"Leafy"},
+{name:"Cabbage",price:30,unit:"piece",emoji:"🥬",cat:"Vegetables",tag:"Fresh pick"},
+{name:"Cauliflower",price:40,unit:"piece",emoji:"🥦",cat:"Vegetables",tag:"Fresh pick"},
+{name:"Green chilli",price:35,unit:"250 g",emoji:"🌶️",cat:"Vegetables",tag:"Spicy"},
+{name:"Capsicum",price:50,unit:"kg",emoji:"🫑",cat:"Vegetables",tag:"Fresh pick"},
+{name:"Cucumber",price:35,unit:"kg",emoji:"🥒",cat:"Vegetables",tag:"Fresh pick"},
+{name:"Bottle gourd",price:30,unit:"piece",emoji:"🥒",cat:"Vegetables",tag:"Seasonal"},
+{name:"Bitter gourd",price:45,unit:"kg",emoji:"🥒",cat:"Vegetables",tag:"Seasonal"},
+{name:"Ridge gourd",price:40,unit:"kg",emoji:"🥒",cat:"Vegetables",tag:"Seasonal"},
+{name:"Pumpkin",price:35,unit:"kg",emoji:"🎃",cat:"Vegetables",tag:"Seasonal"},
+{name:"Brinjal",price:40,unit:"kg",emoji:"🍆",cat:"Vegetables",tag:"Fresh pick"},
+{name:"Okra (Lady finger)",price:45,unit:"kg",emoji:"🌱",cat:"Vegetables",tag:"Fresh pick"},
+{name:"Radish",price:30,unit:"kg",emoji:"🥕",cat:"Vegetables",tag:"Roots"},
+{name:"Beetroot",price:40,unit:"kg",emoji:"🫜",cat:"Vegetables",tag:"Roots"},
+{name:"Sweet potato",price:40,unit:"kg",emoji:"🍠",cat:"Vegetables",tag:"Roots"},
+{name:"Garlic",price:120,unit:"kg",emoji:"🧄",cat:"Vegetables",tag:"Everyday"},
+{name:"Ginger",price:90,unit:"kg",emoji:"🫚",cat:"Vegetables",tag:"Everyday"},
+{name:"Drumstick",price:60,unit:"bunch",emoji:"🌿",cat:"Vegetables",tag:"Seasonal"},
+{name:"Green peas",price:70,unit:"kg",emoji:"🫛",cat:"Vegetables",tag:"Fresh pick"},
+{name:"Spring onion",price:30,unit:"bunch",emoji:"🌱",cat:"Vegetables",tag:"Leafy"},
+{name:"Fenugreek leaves",price:20,unit:"bunch",emoji:"🌿",cat:"Vegetables",tag:"Leafy"},
+{name:"Mushroom",price:80,unit:"200 g",emoji:"🍄",cat:"Vegetables",tag:"Fresh pick"},
+{name:"Sweet corn",price:35,unit:"piece",emoji:"🌽",cat:"Vegetables",tag:"Fresh pick"},
+{name:"Raw banana",price:40,unit:"kg",emoji:"🍌",cat:"Vegetables",tag:"Seasonal"},
+{name:"Cluster beans",price:50,unit:"kg",emoji:"🌿",cat:"Vegetables",tag:"Seasonal"},
+// Fruits
+{name:"Apple",price:160,unit:"kg",emoji:"🍎",cat:"Fruits",tag:"Fresh fruit"},
+{name:"Banana",price:55,unit:"dozen",emoji:"🍌",cat:"Fruits",tag:"Daily fruit"},
+{name:"Mango",price:120,unit:"kg",emoji:"🥭",cat:"Fruits",tag:"Seasonal"},
+{name:"Orange",price:90,unit:"kg",emoji:"🍊",cat:"Fruits",tag:"Citrus"},
+{name:"Sweet lime (Mosambi)",price:80,unit:"kg",emoji:"🍋",cat:"Fruits",tag:"Citrus"},
+{name:"Papaya",price:45,unit:"kg",emoji:"🍈",cat:"Fruits",tag:"Fresh fruit"},
+{name:"Pomegranate",price:180,unit:"kg",emoji:"🍎",cat:"Fruits",tag:"Fresh fruit"},
+{name:"Grapes",price:100,unit:"kg",emoji:"🍇",cat:"Fruits",tag:"Fresh fruit"},
+{name:"Watermelon",price:30,unit:"kg",emoji:"🍉",cat:"Fruits",tag:"Seasonal"},
+{name:"Pineapple",price:65,unit:"piece",emoji:"🍍",cat:"Fruits",tag:"Fresh fruit"},
+{name:"Guava",price:70,unit:"kg",emoji:"🍐",cat:"Fruits",tag:"Fresh fruit"},
+{name:"Coconut",price:35,unit:"piece",emoji:"🥥",cat:"Fruits",tag:"Fresh fruit"},
+{name:"Strawberry",price:150,unit:"250 g",emoji:"🍓",cat:"Fruits",tag:"Seasonal"},
+{name:"Kiwi",price:45,unit:"piece",emoji:"🥝",cat:"Fruits",tag:"Imported"},
+{name:"Pear",price:140,unit:"kg",emoji:"🍐",cat:"Fruits",tag:"Fresh fruit"},
+// Pickles
+{name:"Homemade Mango Pickle",price:160,unit:"250 g jar",emoji:"🥭",cat:"Pickles",tag:"Homemade"},
+{name:"Lemon Pickle",price:140,unit:"250 g jar",emoji:"🍋",cat:"Pickles",tag:"Traditional"},
+{name:"Red Chilli Pickle",price:170,unit:"250 g jar",emoji:"🌶️",cat:"Pickles",tag:"Spicy"},
+{name:"Mixed Vegetable Pickle",price:150,unit:"250 g jar",emoji:"🥒",cat:"Pickles",tag:"Homemade"},
+{name:"Gongura Pickle",price:180,unit:"250 g jar",emoji:"🌿",cat:"Pickles",tag:"Andhra style"},
+{name:"Amla Pickle",price:160,unit:"250 g jar",emoji:"🫒",cat:"Pickles",tag:"Traditional"},
+{name:"Garlic Pickle",price:190,unit:"250 g jar",emoji:"🧄",cat:"Pickles",tag:"Spicy"},
+{name:"Tomato Pickle",price:150,unit:"250 g jar",emoji:"🍅",cat:"Pickles",tag:"Homemade"},
+{name:"Cucumber Pickle",price:130,unit:"250 g jar",emoji:"🥒",cat:"Pickles",tag:"Crunchy"},
+{name:"Tamarind Pickle",price:170,unit:"250 g jar",emoji:"🫘",cat:"Pickles",tag:"Traditional"},
+// Homemade Items
+{name:"Homemade Ghee",price:280,unit:"250 ml jar",emoji:"🫙",cat:"Homemade Items",tag:"Homemade"},
+{name:"Coconut Chutney Powder",price:120,unit:"200 g pack",emoji:"🥥",cat:"Homemade Items",tag:"Traditional"},
+{name:"Peanut Chutney Powder",price:110,unit:"200 g pack",emoji:"🥜",cat:"Homemade Items",tag:"Homemade"},
+{name:"Sambar Powder",price:130,unit:"200 g pack",emoji:"🍲",cat:"Homemade Items",tag:"Homemade"},
+{name:"Rasam Powder",price:125,unit:"200 g pack",emoji:"🍲",cat:"Homemade Items",tag:"Traditional"},
+{name:"Papad",price:80,unit:"200 g pack",emoji:"🫓",cat:"Homemade Items",tag:"Homemade"},
+{name:"Mango Thokku",price:160,unit:"250 g jar",emoji:"🥭",cat:"Homemade Items",tag:"Homemade"},
+{name:"Sesame Laddu",price:180,unit:"250 g pack",emoji:"🍬",cat:"Homemade Items",tag:"Handmade"},
+{name:"Ragi Murukku",price:140,unit:"200 g pack",emoji:"🥨",cat:"Homemade Items",tag:"Homemade"},
+{name:"Banana Chips",price:100,unit:"200 g pack",emoji:"🍌",cat:"Homemade Items",tag:"Crispy"},
+// Spices
+{name:"Turmeric Powder",price:90,unit:"200 g pack",emoji:"🟡",cat:"Spices",tag:"Pure spice"},
+{name:"Red Chilli Powder",price:110,unit:"200 g pack",emoji:"🌶️",cat:"Spices",tag:"Spicy"},
+{name:"Coriander Powder",price:80,unit:"200 g pack",emoji:"🌿",cat:"Spices",tag:"Kitchen staple"},
+{name:"Cumin Seeds",price:75,unit:"100 g pack",emoji:"🌰",cat:"Spices",tag:"Whole spice"},
+{name:"Mustard Seeds",price:45,unit:"100 g pack",emoji:"🌱",cat:"Spices",tag:"Whole spice"},
+{name:"Black Pepper",price:140,unit:"100 g pack",emoji:"⚫",cat:"Spices",tag:"Whole spice"},
+{name:"Garam Masala",price:120,unit:"100 g pack",emoji:"🧂",cat:"Spices",tag:"Masala"},
+{name:"Cardamom",price:190,unit:"50 g pack",emoji:"🌿",cat:"Spices",tag:"Aromatic"},
+{name:"Cinnamon",price:85,unit:"50 g pack",emoji:"🪵",cat:"Spices",tag:"Aromatic"},
+{name:"Cloves",price:100,unit:"50 g pack",emoji:"🌸",cat:"Spices",tag:"Aromatic"},
+{name:"Fenugreek Seeds",price:40,unit:"100 g pack",emoji:"🌱",cat:"Spices",tag:"Whole spice"},
+{name:"Fennel Seeds",price:60,unit:"100 g pack",emoji:"🌿",cat:"Spices",tag:"Aromatic"}
+];
+const categoryImages={
+ "Vegetables":"https://images.unsplash.com/photo-1768729341107-4ec2a7807a70?auto=format&fit=crop&w=800&q=80",
+ "Fruits":"https://images.unsplash.com/photo-1477358969844-4cd7baf5ab2f?auto=format&fit=crop&w=800&q=80",
+ "Pickles":"https://images.unsplash.com/photo-1525027684690-6de2d445842b?auto=format&fit=crop&w=800&q=80",
+ "Homemade Items":"https://images.unsplash.com/photo-1768158988683-3bd0b13a9c7f?auto=format&fit=crop&w=800&q=80",
+ "Spices":"https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80"
+};
+// Give every product its own real-photo search instead of reusing one
+// department photo for every card. Images load from Flickr's photo endpoint;
+// the product emoji is shown if a photo cannot load.
+function photoTags(product){
+ const name=product.name.toLowerCase()
+   .replace(/\([^)]*\)/g," ")
+   .replace(/[^a-z0-9]+/g,",")
+   .replace(/^,|,$/g,"");
+ const category={
+  "Vegetables":"fresh,vegetable",
+  "Fruits":"fresh,fruit",
+  "Pickles":"indian,pickle",
+  "Homemade Items":"homemade,indian,food",
+  "Spices":"indian,spice"
+ }[product.cat]||"fresh,food";
+ return `${name},${category}`;
+}
+products.forEach((p,index)=>{
+ // The lock value keeps image selection stable for each product.
+ p.image=`https://loremflickr.com/640/480/${encodeURIComponent(photoTags(p))}?lock=${index+21}`;
+});
+let selected="All",basket={};
+const grid=document.getElementById("productGrid");
+const money=n=>"₹"+n;
+function renderProducts(){
+ let list=products.filter(v=>(selected==="All"||v.cat===selected)&&v.name.toLowerCase().includes(document.getElementById("search").value.toLowerCase().trim()));
+ const sort=document.getElementById("sort").value;
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);
+ if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ if(sort==="az")list.sort((a,b)=>a.name.localeCompare(b.name));
+ document.getElementById("resultCount").textContent=`Showing ${list.length} of ${products.length} products`;
+ grid.innerHTML="";
+ if(!list.length){grid.innerHTML='<div class="empty">No products found. Try another search or department.</div>';return}
+ list.forEach(v=>{
+  const qty=basket[v.name]?.qty||0,card=document.createElement("article");card.className="card";
+  card.innerHTML=`<span class="tag">${v.tag}</span><img class="product-photo" src="${v.image}" alt="Real photo of ${v.name}" loading="lazy"><h3>${v.name}</h3><div class="sub">${v.cat}</div><div class="price-row"><span class="price">${money(v.price)}</span><span class="unit">/ ${v.unit}</span></div>`;
+  const photo=card.querySelector(".product-photo");photo.onerror=()=>{const fallback=document.createElement("div");fallback.className="veg-emoji";fallback.textContent=v.emoji;photo.replaceWith(fallback)};
+  if(qty){const controls=document.createElement("div");controls.className="qty";controls.innerHTML=`<button aria-label="Decrease quantity">−</button><strong>${qty} in basket</strong><button aria-label="Increase quantity">+</button>`;controls.children[0].onclick=()=>updateQty(v,-1);controls.children[2].onclick=()=>updateQty(v,1);card.append(controls)}
+  else{const btn=document.createElement("button");btn.className="add";btn.textContent="+ Add to basket";btn.onclick=()=>updateQty(v,1);card.append(btn)}
+  grid.append(card);
+ });
+}
+function updateQty(v,delta){let current=basket[v.name]?.qty||0;let next=current+delta;if(next<=0)delete basket[v.name];else basket[v.name]={...v,qty:next};renderProducts();renderBasket()}
+function renderBasket(){
+ const box=document.getElementById("cartItems"),entries=Object.values(basket);
+ box.innerHTML="";
+ if(!entries.length)box.innerHTML='<p class="note">Your basket is empty. Add products to get started.</p>';
+ entries.forEach(v=>{
+  const row=document.createElement("div");row.className="cart-item";
+  const name=document.createElement("div");name.innerHTML=`<b>${v.emoji} ${v.name}</b><small>${money(v.price)} / ${v.unit}</small>`;
+  const controls=document.createElement("div");controls.className="qty";controls.innerHTML=`<button>−</button><strong>${v.qty}</strong><button>+</button>`;controls.children[0].onclick=()=>updateQty(v,-1);controls.children[2].onclick=()=>updateQty(v,1);
+  const remove=document.createElement("button");remove.className="remove";remove.textContent="Remove";remove.onclick=()=>{delete basket[v.name];renderProducts();renderBasket()};
+  row.append(name,controls,remove);box.append(row);
+ });
+ const count=entries.reduce((s,v)=>s+v.qty,0),total=entries.reduce((s,v)=>s+v.price*v.qty,0);
+ document.getElementById("count").textContent=count;document.getElementById("itemsTotal").textContent=count;document.getElementById("subtotal").textContent=money(total);
+}
+function chooseCategory(btn){selected=btn.dataset.cat;document.querySelectorAll(".chip").forEach(b=>b.classList.toggle("active",b.dataset.cat===selected));renderProducts()}
+document.querySelectorAll(".chip,.category-tile").forEach(btn=>btn.addEventListener("click",()=>chooseCategory(btn)));
+document.getElementById("search").addEventListener("input",renderProducts);
+document.getElementById("sort").addEventListener("change",renderProducts);
+const dialog=document.getElementById("orderDialog");
+document.getElementById("closeDialog").onclick=()=>dialog.close();
+function updateCheckoutAmount(){
+ const total=Object.values(basket).reduce((s,v)=>s+v.price*v.qty,0);
+ document.getElementById("checkoutAmount").textContent=money(total);
+}
+document.getElementById("checkout").onclick=()=>{if(!Object.keys(basket).length){alert("Your basket is empty. Please add products first.");return}updateCheckoutAmount();document.getElementById("orderFeedback").textContent="";dialog.showModal()};
+document.querySelectorAll('input[name="payment"]').forEach(input=>input.addEventListener("change",updateCheckoutAmount));
+document.getElementById("orderForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const data=new FormData(e.currentTarget);
+ const entries=Object.values(basket);
+ if(!entries.length){document.getElementById("orderFeedback").textContent="Your basket is empty.";return;}
+ const items=entries.map(v=>`${v.name} x ${v.qty}`).join(", ");
+ const total=entries.reduce((s,v)=>s+v.price*v.qty,0);
+ const payment=data.get("payment");
+ const orderId="GB"+Date.now().toString().slice(-7);
+ document.getElementById("orderFeedback").textContent=
+  `Order ${orderId} prepared for ${data.get("customer")}. Items: ${items}. Total: ${money(total)}. Payment method: ${payment}. This is a demo checkout only: no money has been charged and the order has not been sent to a store. For real UPI/card payments, connect a secure payment gateway such as Razorpay or Cashfree on a backend.`;
+});
+renderProducts();renderBasket();
+</script>
+</body>
+</html>
